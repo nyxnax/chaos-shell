@@ -54,6 +54,9 @@ ApplicationWindow {
         { name: "About",     icon: "info",                 component: "About.qml" }
     ]
 
+    property int pageActiveScrollY: 0
+    property bool pageIsScrolled: pageActiveScrollY > 0
+
     Item {
         id: mainContent
         anchors.fill: parent
@@ -155,11 +158,10 @@ ApplicationWindow {
         StackLayout { // Pages
             id: pagesStack
 
-            anchors.top: headerArea.bottom
+            anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.topMargin: 12
             anchors.leftMargin: isCompact ? 30
                                 : navRail.isExpanded ? (navRail.width + 20)
                                 : (navRail.width + 40)
@@ -176,6 +178,7 @@ ApplicationWindow {
                     readonly property bool isActive: StackLayout.isCurrentItem
                     property bool hasLoaded: false
 
+                    onContentYChanged: root.pageActiveScrollY = flick.contentY
                     onIsActiveChanged: if (isActive) hasLoaded = true
                     Component.onCompleted: if (isActive) hasLoaded = true
 
@@ -194,6 +197,7 @@ ApplicationWindow {
                         width: Math.min(flick.width, 1800)
                         anchors.horizontalCenter: parent.horizontalCenter
                         spacing: 5
+                        topPadding: header.height + 28
                         bottomPadding: isCompact ? navBar.height + 40 : 16
 
                         Behavior on bottomPadding {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
