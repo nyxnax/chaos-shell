@@ -57,7 +57,6 @@ ColumnLayout {
                     checked: !Config.options.appearance.light
                     onCheckedChanged: {
                         Config.options.appearance.light = !checked;
-                        Theme.generate();
                     }
                 }
                 ConfigSwitch {
