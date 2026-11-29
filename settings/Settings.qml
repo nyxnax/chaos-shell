@@ -174,6 +174,10 @@ ApplicationWindow {
                     id: flick
 
                     readonly property bool isActive: StackLayout.isCurrentItem
+                    property bool hasLoaded: false
+
+                    onIsActiveChanged: if (isActive) hasLoaded = true
+                    Component.onCompleted: if (isActive) hasLoaded = true
 
                     contentWidth: width
                     contentHeight: pageColumn.implicitHeight
@@ -196,6 +200,7 @@ ApplicationWindow {
 
                         Loader {
                             width: parent.width
+                            active: flick.hasLoaded
                             source: modelData.component
                         }
 
