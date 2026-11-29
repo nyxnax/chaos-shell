@@ -170,46 +170,42 @@ ApplicationWindow {
             Repeater {
                 model: root.pages
 
-                delegate: ScrollView {
-                    id: scroll
-                    Layout.fillWidth: true
-                    contentHeight: pageColumn.implicitHeight
-                    readonly property bool isActive: StackLayout.isCurrentItem
-                    opacity: isActive ? 1 : 0
-                    verticalPadding: isActive ? 0 : 20
+                delegate: Flickable {
+                    id: flick
 
-                    ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-                    ScrollBar.vertical.policy: ScrollBar.AlwaysOff
+                    readonly property bool isActive: StackLayout.isCurrentItem
+
+                    contentWidth: width
+                    contentHeight: pageColumn.implicitHeight
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
+                    opacity: isActive ? 1 : 0
+                    topMargin: isActive ? 0 : 20
 
                     Behavior on opacity {animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)}
-                    Behavior on verticalPadding {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
+                    Behavior on topMargin {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
 
-                    Item {
-                        height: pageColumn.implicitHeight
-                        width: scroll.availableWidth
+                    Column {
+                        id: pageColumn
+                        width: Math.min(flick.width, 1800)
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        spacing: 5
+                        bottomPadding: isCompact ? navBar.height + 40 : 16
 
-                        Column {
-                            id: pageColumn
-                            width: Math.min(scroll.availableWidth, 1800)
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            spacing: 5
-                            bottomPadding: isCompact ? navBar.height + 40 : 16
+                        Behavior on bottomPadding {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
 
-                            Behavior on bottomPadding {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
+                        Loader {
+                            width: parent.width
+                            source: modelData.component
+                        }
 
-                            Loader {
-                                width: parent.width
-                                source: modelData.component
-                            }
+                        ColumnLayout {
+                            id: pageFooter
 
-                            ColumnLayout {
-                                id: pageFooter
-
-                                StyledText {
-                                    text: ":: end_of page_0" + (root.currentPage+1) + " //"
-                                    color: Appearance.colors.m3outline
-                                    font.pixelSize: Appearance.font.pixelSize.smaller
-                                }
+                            StyledText {
+                                text: ":: end_of page_0" + (root.currentPage+1) + " //"
+                                color: Appearance.colors.m3outline
+                                font.pixelSize: Appearance.font.pixelSize.smaller
                             }
                         }
                     }
