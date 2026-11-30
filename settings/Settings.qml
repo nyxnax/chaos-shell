@@ -358,7 +358,7 @@ ApplicationWindow {
             anchors.left: navRail.right
             anchors.top: navRail.top
             anchors.bottom: navRail.bottom
-            opacity: (navRail.isExpanded && Config.options.appearance.showBorder) ? 1 : 0
+            opacity: (!isCompact && navRail.isExpanded && Config.options.appearance.showBorder) ? 1 : 0
             Behavior on opacity { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
             color: Appearance.colors.m3outlineVariant
             width: 1
