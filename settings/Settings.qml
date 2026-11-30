@@ -303,7 +303,7 @@ ApplicationWindow {
                             : Appearance.colors.m3surfaceContainer
             border.width: (!isExpanded && Config.options.appearance.showBorder) ? 1 : 0
             border.color: Appearance.colors.m3outlineVariant
-            radius: Appearance.rounding.small
+            radius: isExpanded ? 0 : Appearance.rounding.small
 
             Behavior on width {animation: Appearance.animation.elementResize.numberAnimation.createObject(root)}
             Behavior on color {animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)}
