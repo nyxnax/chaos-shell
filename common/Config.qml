@@ -70,6 +70,7 @@ Singleton {
 
             property JsonObject appearance: JsonObject {
                 property bool light: false
+                property bool showBorder: true
                 property string wallpaper: ""
                 property string scheme: "scheme-tonal-spot"
                 property int transitionDuration: 1 // Seconds

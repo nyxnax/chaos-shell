@@ -131,7 +131,7 @@ ApplicationWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.fill: parent
-                    border.width: 1
+                    border.width: Config.options.appearance.showBorder ? 1 : 0
                     border.color: Appearance.colors.m3outlineVariant
                     color: Appearance.colors.m3surfaceContainer
                     radius: navRail.radius
@@ -296,7 +296,7 @@ ApplicationWindow {
             anchors.bottom: parent.bottom
             anchors.margins: isExpanded ? 0 : 20
             color: isExpanded ? Appearance.colors.m3surfaceContainer : Appearance.colors.m3surfaceContainerLow
-            border.width: 1
+            border.width: Config.options.appearance.showBorder ? 1 : 0
             border.color: Appearance.colors.m3outlineVariant
             radius: Appearance.rounding.small
 

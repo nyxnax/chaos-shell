@@ -32,6 +32,8 @@ Rectangle {
 
     color: (mouseArea.containsMouse && root.enabled) ? Appearance.colors.m3surfaceContainerHighest : (root.background ? Appearance.colors.m3surfaceContainerHigh : "transparent")
     radius: mouseArea.pressed ? Appearance.rounding.normal : (mouseArea.containsMouse ? Appearance.rounding.small : Appearance.rounding.verysmall)
+    border.width: (root.background && Config.options.appearance.showBorder) ? 1 : 0
+    border.color: Appearance.colors.m3outlineVariant
     scale: mouseArea.pressed ? 0.9 : 1.0
     enabled: true
 

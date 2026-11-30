@@ -68,6 +68,15 @@ ColumnLayout {
                         //console.info ("Appearance: Screen rounding set to " + checked)
                     }
                 }
+                ConfigSwitch {
+                    buttonIcon: "border_style"
+                    text: "Show Border"
+                    description: "Display a tiny border around bar widgets and some settings elements"
+                    checked: Config.options.appearance.showBorder
+                    onCheckedChanged: {
+                        Config.options.appearance.showBorder = checked;
+                    }
+                }
             }
 
             ConfigGroup { // Visibility / Accessibility Section
