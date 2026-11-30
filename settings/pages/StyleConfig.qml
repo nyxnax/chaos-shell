@@ -19,7 +19,6 @@ ColumnLayout {
 
         ColumnLayout {
             Layout.fillHeight: false
-            Layout.fillWidth: true
             Layout.preferredWidth: 600
             Layout.alignment: Qt.AlignTop
             spacing: 24
