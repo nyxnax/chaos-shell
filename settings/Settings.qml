@@ -296,7 +296,7 @@ ApplicationWindow {
             anchors.bottom: parent.bottom
             anchors.margins: isExpanded ? 0 : 20
             color: isExpanded ? Appearance.colors.m3surfaceContainer : Appearance.colors.m3surfaceContainerLow
-            border.width: Config.options.appearance.showBorder ? 1 : 0
+            border.width: (!isExpanded && Config.options.appearance.showBorder) ? 1 : 0
             border.color: Appearance.colors.m3outlineVariant
             radius: Appearance.rounding.small
 
