@@ -108,10 +108,10 @@ ApplicationWindow {
         Item {
             id: headerArea
             anchors.top: parent.top
-            anchors.left: parent.left
+            anchors.left: isCompact ? parent.left : navRail.right
             anchors.right: parent.right
             anchors.topMargin: 20
-            anchors.leftMargin: isCompact ? 30 : navRail.width + 40
+            anchors.leftMargin: 20
             anchors.rightMargin: 20
             height: header.implicitHeight + 20
             z: 10
@@ -196,7 +196,7 @@ ApplicationWindow {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: isCompact ? 30
+            anchors.leftMargin: isCompact ? 20
                                 : navRail.isExpanded ? (navRail.width + 20)
                                 : (navRail.width + 40)
             anchors.rightMargin: 20
