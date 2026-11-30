@@ -169,7 +169,7 @@ ApplicationWindow {
 
                     StyledText {
                         text: "[CHA_OS] :: settings // " + "page_0" + (root.currentPage+1)
-                        color: Appearance.colors.m3outline
+                        color: Appearance.colors.m3secondary
                         font.pixelSize: Appearance.font.pixelSize.smaller
                         Layout.alignment: Qt.AlignBaseline
                     }
@@ -177,7 +177,7 @@ ApplicationWindow {
                     Item {Layout.fillWidth: true}
                     StyledText {
                         text: ":: " + DeviceService.ramUsedGb.toFixed(5) + " //"
-                        color: Appearance.colors.m3outline
+                        color: Appearance.colors.m3secondary
                         font.pixelSize: Appearance.font.pixelSize.smaller
                         Layout.alignment: Qt.AlignBaseline
                     }
@@ -244,7 +244,7 @@ ApplicationWindow {
 
                             StyledText {
                                 text: ":: end_of page_0" + (root.currentPage+1) + " //"
-                                color: Appearance.colors.m3outline
+                                color: Appearance.colors.m3secondary
                                 font.pixelSize: Appearance.font.pixelSize.smaller
                             }
                         }
