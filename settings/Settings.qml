@@ -116,8 +116,6 @@ ApplicationWindow {
             height: header.implicitHeight + 20
             z: 10
 
-            Behavior on anchors.leftMargin { animation: Appearance.animation.elementResize.numberAnimation.createObject(this) }
-
             Item {
                 id: headerWrapper
                 width: root.pageIsScrolled ? Math.min(parent.width, 800) : Math.min(parent.width, 1800)
