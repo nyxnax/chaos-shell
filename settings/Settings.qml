@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import qs.common
@@ -106,54 +107,84 @@ ApplicationWindow {
         Item {
             id: headerArea
             anchors.top: parent.top
-            anchors.topMargin: 20
             anchors.left: parent.left
             anchors.right: parent.right
+            anchors.topMargin: 20
             anchors.leftMargin: isCompact ? 30 : navRail.width + 40
             anchors.rightMargin: 20
-            height: header.implicitHeight
+            height: header.implicitHeight + 20
             z: 10
 
             Behavior on anchors.leftMargin { animation: Appearance.animation.elementResize.numberAnimation.createObject(this) }
 
-            ConfigRow {
-                id: header
-                width: Math.min(parent.width, 1800)
+            Item {
+                id: headerWrapper
+                width: root.pageIsScrolled ? Math.min(parent.width, 800) : Math.min(parent.width, 1800)
+                height: header.height + (root.pageIsScrolled ? 12 : 0)
                 anchors.horizontalCenter: parent.horizontalCenter
 
-                StyledButton {
-                    id: backButton
-                    visible: true
-                    size: StyledButton.Size.M
-                    buttonIcon: "arrow_back"
-                    fontColor: Appearance.colors.m3onSurface
-                    onReleased: root.currentPage = Math.max(0, root.currentPage - 1)
-                    opacity: root.currentPage === 0 ? 0.38 : 1
+                Behavior on width { animation: Appearance.animation.elementResize.numberAnimation.createObject(this) }
+                Behavior on height { animation: Appearance.animation.elementResize.numberAnimation.createObject(this) }
+
+                Rectangle {
+                    id: headerBackground
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.fill: parent
+                    border.width: 1
+                    border.color: Appearance.colors.m3outlineVariant
+                    color: Appearance.colors.m3surfaceContainer
+                    radius: navRail.radius
+                    opacity: root.pageIsScrolled ? 0.95 : 0
+
+                    Behavior on opacity  { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
                 }
 
-                StyledText {
-                    text: root.pages[root.currentPage].name
-                    font.pixelSize: Appearance.font.pixelSize.title
-                    Layout.alignment: Qt.AlignBaseline
-                }
+                ConfigRow {
+                    id: header
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.leftMargin: root.pageIsScrolled ? 6 : 0
+                    anchors.rightMargin: root.pageIsScrolled ? 6 : 0
 
-                StyledText {
-                    text: "[CHA_OS] :: settings // " + "page_0" + (root.currentPage+1)
-                    color: Appearance.colors.m3outline
-                    font.pixelSize: Appearance.font.pixelSize.smaller
-                    Layout.alignment: Qt.AlignBaseline
-                }
+                    Behavior on anchors.leftMargin  { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
+                    Behavior on anchors.rightMargin { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
 
-                Item {Layout.fillWidth: true}
-                StyledText {
-                    text: ":: " + DeviceService.ramUsedGb.toFixed(5) + " //"
-                    color: Appearance.colors.m3outline
-                    font.pixelSize: Appearance.font.pixelSize.smaller
-                    Layout.alignment: Qt.AlignBaseline
+                    StyledButton {
+                        id: backButton
+                        visible: true
+                        size: StyledButton.Size.M
+                        buttonIcon: "arrow_back"
+                        fontColor: Appearance.colors.m3onSurface
+                        onReleased: root.currentPage = Math.max(0, root.currentPage - 1)
+                        opacity: root.currentPage === 0 ? 0.38 : 1
+                    }
+
+                    StyledText {
+                        text: root.pages[root.currentPage].name
+                        font.pixelSize: Appearance.font.pixelSize.title
+                        Layout.alignment: Qt.AlignBaseline
+                    }
+
+                    StyledText {
+                        text: "[CHA_OS] :: settings // " + "page_0" + (root.currentPage+1)
+                        color: Appearance.colors.m3outline
+                        font.pixelSize: Appearance.font.pixelSize.smaller
+                        Layout.alignment: Qt.AlignBaseline
+                    }
+
+                    Item {Layout.fillWidth: true}
+                    StyledText {
+                        text: ":: " + DeviceService.ramUsedGb.toFixed(5) + " //"
+                        color: Appearance.colors.m3outline
+                        font.pixelSize: Appearance.font.pixelSize.smaller
+                        Layout.alignment: Qt.AlignBaseline
+                    }
+                    ProfileCard {shouldShow: isCompact}
                 }
-                ProfileCard {shouldShow: isCompact}
             }
-        }
+            }
 
         StackLayout { // Pages
             id: pagesStack
