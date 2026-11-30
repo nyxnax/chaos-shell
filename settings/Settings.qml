@@ -87,6 +87,7 @@ ApplicationWindow {
             sequence: "Alt+Up"
             onActivated: root.currentPage = (root.currentPage - 1 + root.pages.length) % root.pages.length;
         }
+
         Shortcut {
             sequence: "Alt+Down"
             onActivated: root.currentPage = (root.currentPage + 1) % root.pages.length
@@ -177,16 +178,18 @@ ApplicationWindow {
                     }
 
                     Item {Layout.fillWidth: true}
+
                     StyledText {
                         text: ":: " + DeviceService.ramUsedGb.toFixed(5) + " //"
                         color: Appearance.colors.m3secondary
                         font.pixelSize: Appearance.font.pixelSize.smaller
                         Layout.alignment: Qt.AlignBaseline
                     }
+
                     ProfileCard {shouldShow: isCompact}
                 }
             }
-            }
+        }
 
         StackLayout { // Pages
             id: pagesStack
