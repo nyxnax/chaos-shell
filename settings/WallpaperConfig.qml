@@ -235,42 +235,6 @@ ColumnLayout {
                     }
                 }
             }
-
-            ConfigGroup{
-                id: scheme
-
-                readonly property var schemeModel: [
-                    { name: "Tonal Spot",   value: "scheme-tonal-spot",  icon: "palette" },
-                    { name: "Content",      value: "scheme-content",     icon: "filter_center_focus" },
-                    { name: "Expressive",   value: "scheme-expressive",  icon: "auto_awesome" },
-                    { name: "Fidelity",     value: "scheme-fidelity",    icon: "high_quality" },
-                    { name: "Fruit Salad",  value: "scheme-fruit-salad", icon: "nutrition" },
-                    { name: "Monochrome",   value: "scheme-monochrome",  icon: "lens_blur" },
-                    { name: "Neutral",      value: "scheme-neutral",     icon: "contrast" },
-                    { name: "Rainbow",      value: "scheme-rainbow",     icon: "looks" }
-                ]
-
-                ConfigButtonFlow {
-                    text: "Material colour scheme"
-                    buttonIcon: "palette"
-                    model: scheme.schemeModel
-                    currentValue: Config.options.appearance.scheme
-                    onChoiceSelected: (value) => {
-                        Config.options.appearance.scheme = value;
-                        Theme.generate();
-                    }
-                }
-
-                ConfigSwitch {
-                    buttonIcon: "moon_stars"
-                    text: "Dark theme"
-                    //description: ""
-                    checked: !Config.options.appearance.light
-                    onCheckedChanged: {
-                        Config.options.appearance.light = !checked;
-                    }
-                }
-            }
         }
 
         ColumnLayout {
@@ -321,6 +285,42 @@ ColumnLayout {
                     model: transition.transitionTypeModel
                     currentValue: Config.options.appearance.transitionType
                     onChoiceSelected: (value) => Config.options.appearance.transitionType = value
+                }
+            }
+
+            ConfigGroup{
+                id: scheme
+
+                readonly property var schemeModel: [
+                    { name: "Tonal Spot",   value: "scheme-tonal-spot",  icon: "palette" },
+                    { name: "Content",      value: "scheme-content",     icon: "filter_center_focus" },
+                    { name: "Expressive",   value: "scheme-expressive",  icon: "auto_awesome" },
+                    { name: "Fidelity",     value: "scheme-fidelity",    icon: "high_quality" },
+                    { name: "Fruit Salad",  value: "scheme-fruit-salad", icon: "nutrition" },
+                    { name: "Monochrome",   value: "scheme-monochrome",  icon: "lens_blur" },
+                    { name: "Neutral",      value: "scheme-neutral",     icon: "contrast" },
+                    { name: "Rainbow",      value: "scheme-rainbow",     icon: "looks" }
+                ]
+
+                ConfigButtonFlow {
+                    text: "Material colour scheme"
+                    buttonIcon: "palette"
+                    model: scheme.schemeModel
+                    currentValue: Config.options.appearance.scheme
+                    onChoiceSelected: (value) => {
+                        Config.options.appearance.scheme = value;
+                        Theme.generate();
+                    }
+                }
+
+                ConfigSwitch {
+                    buttonIcon: "moon_stars"
+                    text: "Dark theme"
+                    //description: ""
+                    checked: !Config.options.appearance.light
+                    onCheckedChanged: {
+                        Config.options.appearance.light = !checked;
+                    }
                 }
             }
         }
