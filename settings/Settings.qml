@@ -155,8 +155,8 @@ ApplicationWindow {
                         id: backButton
                         visible: true
                         size: StyledButton.Size.M
+                        style: StyledButton.Style.Tonal
                         buttonIcon: "arrow_back"
-                        fontColor: Appearance.colors.m3onSurface
                         onReleased: root.currentPage = Math.max(0, root.currentPage - 1)
                         opacity: root.currentPage === 0 ? 0.38 : 1
                     }
