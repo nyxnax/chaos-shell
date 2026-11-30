@@ -11,6 +11,7 @@ BarItem {
 
     property bool isExpanded: hoverHandler.hovered
     color: isExpanded ? Appearance.colors.m3surfaceVariant : "transparent"
+    background: false
     implicitWidth: isVertical ? 32 : (isExpanded ? layout.implicitWidth + 14 : 14)
     implicitHeight: isVertical ? (isExpanded ? layout.implicitHeight + 18 : 18) : 32
     Behavior on color {animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)}

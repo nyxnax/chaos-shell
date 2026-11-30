@@ -12,7 +12,7 @@ import qs.common.functions
 BarItem {
     id: root
     enabled: false
-    color: "transparent"
+    background: false
 
     readonly property Toplevel activeWindow: ToplevelManager.activeToplevel
     property var mainAppIconSource: Quickshell.iconPath(AppSearch.guessIcon(ClassOrTitle.excludeClass(activeWindow?.appId, activeWindow?.title, false , true)), "image-missing")
