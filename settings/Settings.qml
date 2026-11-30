@@ -295,7 +295,9 @@ ApplicationWindow {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.margins: isExpanded ? 0 : 20
-            color: isExpanded ? Appearance.colors.m3surfaceContainer : Appearance.colors.m3surfaceContainerLow
+            color: (isExpanded && Config.options.appearance.showBorder) ? Appearance.colors.m3surfaceContainerLowest
+                            : (isExpanded && !Config.options.appearance.showBorder) ? Appearance.colors.m3surfaceContainerLow
+                            : Appearance.colors.m3surfaceContainer
             border.width: (!isExpanded && Config.options.appearance.showBorder) ? 1 : 0
             border.color: Appearance.colors.m3outlineVariant
             radius: Appearance.rounding.small
@@ -349,6 +351,16 @@ ApplicationWindow {
                 anchors.bottomMargin: 16
                 x: 16
             }
+        }
+
+        Rectangle {
+            anchors.left: navRail.right
+            anchors.top: navRail.top
+            anchors.bottom: navRail.bottom
+            opacity: (navRail.isExpanded && Config.options.appearance.showBorder) ? 1 : 0
+            Behavior on opacity { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
+            color: Appearance.colors.m3outlineVariant
+            width: 1
         }
     }
 }
