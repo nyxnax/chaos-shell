@@ -236,14 +236,6 @@ ColumnLayout {
                     }
                 }
             }
-        }
-
-        ColumnLayout {
-            id: supportingPane
-            Layout.alignment: Qt.AlignTop
-            Layout.fillHeight: false
-            spacing: 24
-
             ConfigGroup {
                 id: transition
 
@@ -288,6 +280,13 @@ ColumnLayout {
                     onChoiceSelected: (value) => Config.options.appearance.transitionType = value
                 }
             }
+        }
+
+        ColumnLayout {
+            id: supportingPane
+            Layout.alignment: Qt.AlignTop
+            Layout.fillHeight: false
+            spacing: 24
 
             ConfigGroup{
                 id: scheme
