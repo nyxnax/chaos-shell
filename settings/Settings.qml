@@ -47,12 +47,12 @@ ApplicationWindow {
 
     property int currentPage: 0
     property var pages: [
-        { name: "Network",   icon: Network.materialSymbol, component: "NetworkConfig.qml" },
-        { name: "Wallpaper", icon: "wallpaper_slideshow",  component: "WallpaperConfig.qml" },
-        { name: "Display",   icon: "display_settings",     component: "DisplayConfig.qml" },
-        { name: "Bar",       icon: "toast",                component: "BarConfig.qml" },
-        { name: "System",    icon: "tune",                 component: "SystemConfig.qml" },
-        { name: "About",     icon: "info",                 component: "About.qml" }
+        { name: "Network",   icon: Network.materialSymbol, component: "pages/NetworkConfig.qml" },
+        { name: "Wallpaper", icon: "wallpaper_slideshow",  component: "pages/WallpaperConfig.qml" },
+        { name: "Display",   icon: "display_settings",     component: "pages/DisplayConfig.qml" },
+        { name: "Bar",       icon: "toast",                component: "pages/BarConfig.qml" },
+        { name: "System",    icon: "tune",                 component: "pages/SystemConfig.qml" },
+        { name: "About",     icon: "info",                 component: "pages/About.qml" }
     ]
 
     property int pageActiveScrollY: 0
