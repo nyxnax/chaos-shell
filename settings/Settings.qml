@@ -135,7 +135,7 @@ ApplicationWindow {
                     border.width: Config.options.appearance.showBorder ? 1 : 0
                     border.color: Appearance.colors.m3outlineVariant
                     color: Appearance.colors.m3surfaceContainer
-                    radius: navRail.radius
+                    radius: Appearance.rounding.small
                     opacity: root.pageIsScrolled ? 0.95 : 0
 
                     Behavior on opacity  { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
