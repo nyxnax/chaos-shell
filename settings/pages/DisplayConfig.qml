@@ -59,24 +59,6 @@ ColumnLayout {
                         Config.options.appearance.light = !checked;
                     }
                 }
-                ConfigSwitch {
-                    buttonIcon: "orbit"
-                    text: "Show display corners"
-                    checked: Config.options.appearance.showScreenRounding
-                    onCheckedChanged: {
-                        Config.options.appearance.showScreenRounding = checked;
-                        //console.info ("Appearance: Screen rounding set to " + checked)
-                    }
-                }
-                ConfigSwitch {
-                    buttonIcon: "border_style"
-                    text: "Show Border"
-                    description: "Display a tiny border around bar widgets and some settings elements"
-                    checked: Config.options.appearance.showBorder
-                    onCheckedChanged: {
-                        Config.options.appearance.showBorder = checked;
-                    }
-                }
             }
 
             ConfigGroup { // Visibility / Accessibility Section
@@ -99,28 +81,6 @@ ColumnLayout {
                     from: 100; to: 140; stepSize: 5
                     value: Config.options.appearance.displayScale
                     onMoved: (newValue) => {Config.options.appearance.displayScale = newValue;}
-                }
-                ConfigSlider {
-                    text: "Opacity"
-                    buttonIcon: "blur_medium"
-                    //description: ""
-                    //liveUpdate: false
-                    defaultValue: 100
-                    valueSuffix: "%"
-                    from: 0; to: 100; stepSize: 10
-                    value: Config.options.appearance.opacity
-                    onMoved: (newValue) => {Config.options.appearance.opacity = newValue;}
-                }
-                ConfigSlider {
-                    text: "Rounding"
-                    buttonIcon: "rounded_corner"
-                    //description: ""
-                    //liveUpdate: false
-                    defaultValue: 100
-                    valueSuffix: "%"
-                    from: 0; to: 200; stepSize: 10
-                    value: Config.options.appearance.rounding
-                    onMoved: (newValue) => {Config.options.appearance.rounding = newValue;}
                 }
             }
         }
