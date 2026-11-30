@@ -298,7 +298,7 @@ ApplicationWindow {
             color: isExpanded ? Appearance.colors.m3surfaceContainer : Appearance.colors.m3surfaceContainerLow
             border.width: 1
             border.color: Appearance.colors.m3outlineVariant
-            radius: 12
+            radius: Appearance.rounding.small
 
             Behavior on width {animation: Appearance.animation.elementResize.numberAnimation.createObject(root)}
             Behavior on color {animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)}
