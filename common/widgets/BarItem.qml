@@ -49,7 +49,7 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         onClicked: (mouse) => root.clicked(mouse)
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        acceptedButtons: Qt.AllButtons
         cursorShape: Qt.PointingHandCursor
     }
     GridLayout {
