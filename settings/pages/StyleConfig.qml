@@ -337,7 +337,7 @@ ColumnLayout {
 
                 ConfigSwitch {
                     buttonIcon: "border_style"
-                    text: "Show Border"
+                    text: "Show border"
                     description: "Display a tiny border around bar widgets and some settings elements"
                     checked: Config.options.appearance.showBorder
                     onCheckedChanged: {
