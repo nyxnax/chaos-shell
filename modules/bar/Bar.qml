@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
+import Quickshell.Wayland
 import qs.settings
 import qs.services
 import qs.common
@@ -26,6 +27,8 @@ Scope {
             property real barThickness: 48 * (Config.options.appearance.displayScale / 100)
             property bool mouseOver: false
             readonly property bool expanded: !isAutoHide || mouseOver
+            readonly property Toplevel activeWindow: ToplevelManager.activeToplevel //
+            readonly property bool workspaceEmpty: activeWindow?.appId.length > 0
 
             anchors {
                 top: position === "top" || isVertical
@@ -41,9 +44,14 @@ Scope {
 
             Rectangle { // Background
                 id: barBackground
+                readonly property bool shouldShow: Config.options.bar.transparentOnEmptyWorkspace ? workspaceEmpty : true
+
                 anchors.fill: parent
                 color: Config.options.appearance.opacity <= 0 ? "transparent" :
                         Qt.alpha(Appearance.colors.m3background, Config.options.appearance.opacity / 100.0)
+                opacity: shouldShow ? 1 : 0
+
+                Behavior on opacity {animation: Appearance.animation.elementMove.numberAnimation.createObject(root)}
             }
 
             MouseArea {

@@ -37,6 +37,15 @@ ColumnLayout {
                     }
                 }
                 ConfigSwitch {
+                    buttonIcon: "texture"
+                    text: "Transparent on empty workspace"
+                    description: "Hide bar background when no app is focused"
+                    checked: Config.options.bar.transparentOnEmptyWorkspace
+                    onCheckedChanged: {
+                        Config.options.bar.transparentOnEmptyWorkspace = checked;
+                    }
+                }
+                ConfigSwitch {
                     buttonIcon: "gradient"
                     text: "Widget background"
                     description: "Gives widgets a more visible background"

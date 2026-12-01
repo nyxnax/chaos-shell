@@ -108,6 +108,7 @@ Singleton {
 
                 property bool showBackground: true
                 property bool autoHide: false
+                property bool transparentOnEmptyWorkspace: false
 
                 property string chaosCommand: ""
                 property string chaosIcon: "apps"
