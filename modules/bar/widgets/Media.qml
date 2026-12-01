@@ -177,6 +177,9 @@ BarItem {
                     font.weight: 500
                     animateChange: true
 
+                    animationDistanceY: 0
+                    animationDistanceX: (MediaService.__reverse ? -48 : 48)
+
                     onTextChanged: checkScroll()
                     onImplicitWidthChanged: checkScroll()
 
@@ -227,6 +230,9 @@ BarItem {
                     font.pixelSize: Appearance.font.pixelSize.smallest
                     font.weight: 400
                     animateChange: true
+
+                    animationDistanceY: 0
+                    animationDistanceX: (MediaService.__reverse ? -48 : 48)
 
                     onTextChanged: checkScroll()
                     onImplicitWidthChanged: checkScroll()
