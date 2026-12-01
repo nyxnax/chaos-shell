@@ -38,12 +38,19 @@ BarItem {
         id: layout
         columns: isVertical ? 1 : 10
         flow: isVertical ? Grid.TopToBottom : Grid.LeftToRight
+        rowSpacing: 0
+        columnSpacing: 0
 
         Rectangle { // Album Art
             id: albumArt
-            width: root.cellSize
-            height: root.cellSize
-            radius: 8
+            readonly property int margin: 6
+            width: root.cellSize - margin
+            height: root.cellSize - margin
+            Layout.topMargin: !isVertical ? 3 : margin / 2
+            Layout.bottomMargin: !isVertical ? 3 : margin / 2
+            Layout.leftMargin: !isVertical ? (margin / 2) : 0
+            Layout.alignment: Qt.AlignCenter
+            radius: Appearance.rounding.verysmall - (margin / 4)
             color: Appearance.colors.m3surfaceVariant
             clip: true
 
@@ -115,9 +122,14 @@ BarItem {
             id: playPause
             opacity: Config.options.bar.showMediaControl ? 1 : 0
             visible: opacity > 0
-            width: root.cellSize
-            height: root.cellSize
-            radius: MediaService.isPlaying ? 8 : 15
+            readonly property int margin: 6
+            width: root.cellSize - margin
+            height: root.cellSize - margin
+            Layout.topMargin: !isVertical ? 3 : margin / 2
+            Layout.bottomMargin: !isVertical ? 3 : margin / 2
+            Layout.leftMargin: !isVertical ? (margin / 2) : 0
+            Layout.alignment: Qt.AlignCenter
+            radius: MediaService.isPlaying ? (8 - (Layout.margins / 2)) : 15
             color: MediaService.isPlaying ? Appearance.colors.m3surfaceVariant : Appearance.colors.m3secondaryContainer
             scale: buttonArea.pressed ? 0.9 : (MediaService.isPlaying ? 1.0 : 0.95)
             Behavior on radius {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
@@ -157,7 +169,7 @@ BarItem {
             Layout.maximumWidth: 200
             Layout.fillWidth: true
             clip: true
-            Layout.leftMargin: (albumArt.visible || playPause.visible) ? 0 : 10
+            Layout.leftMargin: (albumArt.visible || playPause.visible) ? 3 : 10
             Layout.rightMargin: 8
 
             Item { // Scrolling Title Container
