@@ -133,7 +133,7 @@ ColumnLayout {
                     id: carouselMask
                     width: carousel.width
                     height: carousel.height
-                    radius: 12
+                    radius: carouselContainer.radius - carousel.anchors.margins
                     layer.enabled: true
                     layer.smooth: true
                     visible: false
