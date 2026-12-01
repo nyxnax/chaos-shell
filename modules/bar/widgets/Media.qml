@@ -13,6 +13,27 @@ BarItem {
     opacity: shouldShow ? 1 : 0
     visible: opacity > 0
 
+    onClicked: (mouse) => {
+        if (mouse.button === Qt.LeftButton) {
+            MediaService.togglePlaying()
+        } else if (mouse.button === Qt.RightButton) {
+            MediaService.next()
+        } else if (mouse.button === Qt.MiddleButton) {
+            MediaService.previous()
+        }
+    }
+
+    WheelHandler {
+        property real acc: 0
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        orientation: Qt.Horizontal
+
+        onWheel: (event) => {
+            acc += event.angleDelta.x || event.pixelDelta.x
+            if (Math.abs(acc) >= 120) { acc < 0 ? MediaService.next() : MediaService.previous(); acc = 0 }
+        }
+    }
+
     GridLayout {
         id: layout
         columns: isVertical ? 1 : 10
