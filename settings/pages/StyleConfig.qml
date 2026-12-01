@@ -154,7 +154,7 @@ ColumnLayout {
                     delegate: Item {
                         id: wallpapers
                         width: targetWidth
-                        height: carouselContainer.height - carouselContainer.radius
+                        height: carouselContainer.height - carousel.anchors.margins * 2
 
                         readonly property bool isSelected: Config.options.appearance.wallpaper === model.path
                         readonly property int indexDistance: Math.abs(index - carousel.currentIndex)
