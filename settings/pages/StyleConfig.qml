@@ -235,15 +235,6 @@ ColumnLayout {
                                 Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
                             }
 
-                            Rectangle { // Border
-                                anchors.fill: parent
-                                color: "transparent"
-                                border.color: Appearance.colors.m3primary
-                                border.width: wallpapers.isSelected ? 3 : 0
-                                radius: Appearance.rounding.small
-                                Behavior on border.width { NumberAnimation { duration: 200 } }
-                            }
-
                             MouseArea {
                                 anchors.fill: parent
                                 onClicked: {
