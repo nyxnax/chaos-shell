@@ -227,11 +227,7 @@ ColumnLayout {
                                 maskSpreadAtMin: 1.0
 
                                 opacity: wallpapersImage.status === Image.Ready ? 1.0 : 0.0
-                                brightness: wallpapers.isSelected ? 0.0 : -0.02
-                                saturation: wallpapers.isSelected ? 0.0 : -0.70
 
-                                Behavior on brightness { NumberAnimation { duration: 500 } }
-                                Behavior on saturation { NumberAnimation { duration: 300 } }
                                 Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
                             }
 
