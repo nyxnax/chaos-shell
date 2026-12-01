@@ -129,6 +129,26 @@ ColumnLayout {
                 color: Appearance.colors.m3secondaryContainer
                 radius: Appearance.rounding.large
 
+                Rectangle {
+                    id: carouselMask
+                    width: carousel.width
+                    height: carousel.height
+                    radius: 12
+                    layer.enabled: true
+                    layer.smooth: true
+                    visible: false
+                }
+
+                MultiEffect {
+                    anchors.fill: carousel
+                    source: carousel
+                    autoPaddingEnabled: false
+                    maskEnabled: true
+                    maskSource: carouselMask
+                    maskThresholdMin: 0.5
+                    maskSpreadAtMin: 1.0
+                }
+
                 ListView {
                     id: carousel
                     anchors.fill: parent
@@ -138,10 +158,13 @@ ColumnLayout {
                     boundsBehavior: Flickable.StopAtBounds
                     preferredHighlightBegin: 20
                     preferredHighlightEnd: parent.width - 20
-                    anchors.margins: 12
+                    anchors.margins: 16
                     clip: true
                     cacheBuffer: 100
                     reuseItems: true
+                    layer.enabled: true
+                    opacity: 0
+                    spacing: 12
 
                     highlightMoveDuration: 50
                     currentIndex: {
@@ -174,7 +197,6 @@ ColumnLayout {
                         Item { // Frame / Background
                             id: wallpaperFrame
                             anchors.fill: parent
-                            anchors.margins: 6
 
                             Rectangle {
                                 id: wallpapersMaskFrame
