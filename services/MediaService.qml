@@ -11,7 +11,7 @@ Singleton {
     property MprisPlayer trackedPlayer: null
     property MprisPlayer activePlayer: trackedPlayer ?? Mpris.players.values[0] ?? null;
     signal trackChanged(reverse: bool);
-    property bool _reverse: false
+    property bool __reverse: false
 
     property var activeTrack;
     property bool isPlaying: this.activePlayer && this.activePlayer.isPlaying
@@ -69,9 +69,9 @@ Singleton {
             console.log("[Media Service] Art URL: ", activePlayer.trackArtUrl)
 
             if (root.activePlayer.uniqueId == root.activeTrack.uniqueId && root.activePlayer.trackArtUrl != root.activeTrack.artUrl) {
-                const r = root._reverse;
+                const r = root.__reverse;
                 root.updateTrack();
-                root._reverse = r;
+                root.__reverse = r;
             }
         }
     }
@@ -86,8 +86,8 @@ Singleton {
 			artist: this.activePlayer?.trackArtist || "Unknown Artist",
 			album: this.activePlayer?.trackAlbum || "Unknown Album",
         };
-        this.trackChanged(_reverse);
-        this._reverse = false;
+        this.trackChanged(__reverse);
+        this.__reverse = false;
     }
 
     function togglePlaying() {
