@@ -15,8 +15,8 @@ RowLayout {
     Rectangle {
         color: root.accentColor
         Layout.fillHeight: true
-        Layout.preferredWidth: 8
-        radius: Appearance.rounding.normal
+        Layout.preferredWidth: 4
+        radius: Appearance.rounding.unsharpen
     }
 
     ColumnLayout {
