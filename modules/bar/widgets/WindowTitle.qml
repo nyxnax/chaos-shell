@@ -64,9 +64,10 @@ BarItem {
                 id: classText
                 Layout.maximumWidth: 350
                 elide: Text.ElideRight
+                wrapMode: Text.NoWrap
                 text: activeWindow?.appId || "Chaos"
                 font.pixelSize: titleText.visible ? Appearance.font.pixelSize.smaller : Appearance.font.pixelSize.normal
-                color: Appearance.colors.m3outline
+                color: Appearance.colors.m3onSurfaceVariant
                 property bool isShown: (Config.options.bar.windowTitleTextMode === "class" || Config.options.bar.windowTitleTextMode === "both") && !isVertical
                 visible: opacity > 0
                 opacity: isShown ? 1 : 0
@@ -85,6 +86,7 @@ BarItem {
                 id: titleText
                 Layout.maximumWidth: 350
                 elide: Text.ElideRight
+                wrapMode: Text.NoWrap
                 text: activeWindow?.title || "Desktop"
                 font.pixelSize: classText.visible ? Appearance.font.pixelSize.smaller : Appearance.font.pixelSize.normal
                 color: Appearance.colors.m3onBackground
