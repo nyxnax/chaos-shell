@@ -165,6 +165,7 @@ ApplicationWindow {
                     StyledText {
                         text: root.pages[root.currentPage].name
                         font.pixelSize: Appearance.font.pixelSize.title
+                        font.family: Appearance.font.family.title
                         Layout.alignment: Qt.AlignBaseline
                     }
 
