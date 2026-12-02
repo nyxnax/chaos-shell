@@ -21,6 +21,7 @@ BarItem {
             id: time
             text: Time.hour + ":" + Time.minute
             font.weight: 700
+            color: Appearance.colors.m3onSurface
             animateChange: true
 
             property bool shouldShow: Config.options.bar.clockMode === "time" || Config.options.bar.clockMode === "both"
@@ -37,11 +38,12 @@ BarItem {
             id: date
             text: Time.date
             font.weight: 400
+            color: Appearance.colors.m3onSurfaceVariant
             animateChange: true
 
             property bool shouldShow: Config.options.bar.clockMode === "date" || Config.options.bar.clockMode === "both"
             visible: opacity > 0
-            opacity: shouldShow ? 0.7 : 0
+            opacity: shouldShow ? 1 : 0
             scale: shouldShow ? 1 : 0.7
 
             Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
@@ -60,7 +62,7 @@ BarItem {
 
             property bool shouldShow: Config.options.bar.clockMode === "time" || Config.options.bar.clockMode === "both"
             visible: opacity > 0
-            opacity: shouldShow ? 0.7 : 0
+            opacity: shouldShow ? 1 : 0
             scale: shouldShow ? 1 : 0.7
 
             Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
@@ -69,6 +71,7 @@ BarItem {
             StyledText {
                 text: Time.hour
                 font.weight: 800
+                color: Appearance.colors.m3onSurface
                 horizontalAlignment: Text.AlignHCenter
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 animateChange: true
@@ -77,6 +80,7 @@ BarItem {
             StyledText {
                 text: Time.minute
                 font.weight: 800
+                color: Appearance.colors.m3onSurface
                 horizontalAlignment: Text.AlignHCenter
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 animateChange: true
@@ -90,7 +94,7 @@ BarItem {
 
             property bool shouldShow: Config.options.bar.clockMode === "date" || Config.options.bar.clockMode === "both"
             visible: opacity > 0
-            opacity: shouldShow ? 0.7 : 0
+            opacity: shouldShow ? 1: 0
             scale: shouldShow ? 1 : 0.7
 
             Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
@@ -99,7 +103,7 @@ BarItem {
             StyledText {
                 text: Time.day
                 font.weight: 500
-                opacity: 0.8
+                color: Appearance.colors.m3onSurfaceVariant
                 horizontalAlignment: Text.AlignHCenter
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 animateChange: true
@@ -108,7 +112,7 @@ BarItem {
             StyledText {
                 text: Time.month
                 font.weight: 500
-                opacity: 0.8
+                color: Appearance.colors.m3onSurfaceVariant
                 horizontalAlignment: Text.AlignHCenter
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 animateChange: true
