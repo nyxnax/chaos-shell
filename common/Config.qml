@@ -115,6 +115,7 @@ Singleton {
                 property bool chaosAccent: true
 
                 property string clockMode: "both" // both | time | date
+                property string clockDateMode: "always" // always | hover
 
                 property bool showWindowIcon: true
                 property string windowTitleIconMode: "app" //  always | app | none

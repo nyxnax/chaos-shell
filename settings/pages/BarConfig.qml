@@ -362,6 +362,19 @@ ColumnLayout {
                     currentValue: Config.options.bar.clockMode
                     onChoiceSelected: (val) => Config.options.bar.clockMode = val
                 }
+
+                ConfigButtonFlow {
+                    buttonIcon: "highlight_mouse_cursor"
+                    text: "Show Date"
+                    shouldShow: Config.options.bar.clockMode === "both"
+
+                    model: [
+                        { name: "Always", icon: "check",                  value: "always" },
+                        { name: "Hover",  icon: "highlight_mouse_cursor", value: "hover" }
+                    ]
+                    currentValue: Config.options.bar.clockDateMode
+                    onChoiceSelected: (val) => Config.options.bar.clockDateMode = val
+                }
             }
 
             ConfigGroup { // Active Window Section

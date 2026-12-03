@@ -41,7 +41,17 @@ BarItem {
             color: Appearance.colors.m3onSurfaceVariant
             animateChange: true
 
-            property bool shouldShow: Config.options.bar.clockMode === "date" || Config.options.bar.clockMode === "both"
+            property bool shouldShow: {
+                const mode = Config.options.bar.clockMode
+                const dateMode = Config.options.bar.clockDateMode
+
+                if (mode === "date")
+                    return true
+                if (mode === "both")
+                    return dateMode !== "hover" || root.hovered
+                return false
+            }
+
             visible: opacity > 0
             opacity: shouldShow ? 1 : 0
             scale: shouldShow ? 1 : 0.7
@@ -92,7 +102,16 @@ BarItem {
             spacing: -4
             Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
 
-            property bool shouldShow: Config.options.bar.clockMode === "date" || Config.options.bar.clockMode === "both"
+            property bool shouldShow: {
+                const mode = Config.options.bar.clockMode
+                const dateMode = Config.options.bar.clockDateMode
+
+                if (mode === "date")
+                    return true
+                if (mode === "both")
+                    return dateMode !== "hover" || root.hovered
+                return false
+            }
             visible: opacity > 0
             opacity: shouldShow ? 1: 0
             scale: shouldShow ? 1 : 0.7
