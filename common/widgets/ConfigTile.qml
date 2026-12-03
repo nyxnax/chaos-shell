@@ -92,11 +92,11 @@ ItemDelegate {
                ? Appearance.colors.m3surfaceContainerHighest
                : (isMainToggle)
                ? Qt.darker(Appearance.colors.m3primaryContainer, 1.2)
-               : Appearance.colors.m3surfaceContainerHigh;
+               : Appearance.colors.m3surfaceContainer;
         }
 
-        border.color: root.hovered ? Qt.alpha(Appearance.colors.m3primary, 0.35) : "transparent"
-        border.width: 3
+        border.color: root.hovered ? Qt.alpha(Appearance.colors.m3primary, 0.35) : Qt.alpha(Appearance.colors.m3outlineVariant, 0.35)
+        border.width: root.hovered ? 3 : 1
 
         Behavior on color {animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)}
         Behavior on topLeftRadius {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
