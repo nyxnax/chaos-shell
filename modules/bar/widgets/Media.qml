@@ -50,7 +50,7 @@ BarItem {
             Layout.bottomMargin: !isVertical ? 3 : margin / 2
             Layout.leftMargin: !isVertical ? (margin / 2) : 0
             Layout.alignment: Qt.AlignCenter
-            radius: Appearance.rounding.verysmall - (margin / 4)
+            radius: root.radius - (margin / 4)
             color: Appearance.colors.m3surfaceVariant
             clip: true
 
@@ -129,7 +129,7 @@ BarItem {
             Layout.bottomMargin: !isVertical ? 3 : margin / 2
             Layout.leftMargin: !isVertical ? (margin / 2) : 0
             Layout.alignment: Qt.AlignCenter
-            radius: MediaService.isPlaying ? (Appearance.rounding.small - (margin / 2)) : height / 2
+            radius: MediaService.isPlaying ? (root.radius - (margin / 2)) : height / 2
             color: MediaService.isPlaying ? Appearance.colors.m3surfaceVariant : Appearance.colors.m3secondaryContainer
             scale: buttonArea.pressed ? 0.9 : (MediaService.isPlaying ? 1.0 : 0.95)
             Behavior on radius {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
