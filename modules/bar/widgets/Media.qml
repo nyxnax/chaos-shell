@@ -184,7 +184,7 @@ BarItem {
                 StyledText {
                     id: titleText
                     text: MediaService.activeTrack?.title
-                    color: Appearance.colors.m3onBackground
+                    color: Appearance.colors.m3onSurface
                     font.pixelSize: artistContainer.visible ? Appearance.font.pixelSize.smaller : Appearance.font.pixelSize.normal
                     font.weight: 500
                     animateChange: true
@@ -238,7 +238,7 @@ BarItem {
                 StyledText {
                     id: artistText
                     text: MediaService.activeTrack?.artist
-                    color: Appearance.colors.m3outline
+                    color: Appearance.colors.m3onSurfaceVariant
                     font.pixelSize: Appearance.font.pixelSize.smallest
                     font.weight: 400
                     animateChange: true
