@@ -364,7 +364,7 @@ ColumnLayout {
                 }
 
                 ConfigButtonFlow {
-                    buttonIcon: "highlight_mouse_cursor"
+                    buttonIcon: "calendar_today"
                     text: "Show Date"
                     shouldShow: Config.options.bar.clockMode === "both"
 
