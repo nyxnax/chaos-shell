@@ -27,10 +27,8 @@ BarItem {
             property bool shouldShow: Config.options.bar.clockMode === "time" || Config.options.bar.clockMode === "both"
             visible: opacity > 0
             opacity: shouldShow ? 1 : 0
-            scale: shouldShow ? 1 : 0.7
 
             Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
-            Behavior on scale   { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
 
         }
 
@@ -54,10 +52,8 @@ BarItem {
 
             visible: opacity > 0
             opacity: shouldShow ? 1 : 0
-            scale: shouldShow ? 1 : 0.7
 
             Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
-            Behavior on scale   { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
         }
     }
 
@@ -73,10 +69,8 @@ BarItem {
             property bool shouldShow: Config.options.bar.clockMode === "time" || Config.options.bar.clockMode === "both"
             visible: opacity > 0
             opacity: shouldShow ? 1 : 0
-            scale: shouldShow ? 1 : 0.7
 
             Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
-            Behavior on scale   { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
 
             StyledText {
                 text: Time.hour
@@ -114,10 +108,8 @@ BarItem {
             }
             visible: opacity > 0
             opacity: shouldShow ? 1: 0
-            scale: shouldShow ? 1 : 0.7
 
             Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
-            Behavior on scale   { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
 
             StyledText {
                 text: Time.day
