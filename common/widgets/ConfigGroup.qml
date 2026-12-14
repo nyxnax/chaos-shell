@@ -74,6 +74,7 @@ ColumnLayout {
             text: root.icon
             visible: text !== ""
             color: Appearance.colors.m3onSecondaryContainer
+            fill: 1
         }
 
         StyledText {
