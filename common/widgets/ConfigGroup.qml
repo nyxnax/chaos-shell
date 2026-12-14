@@ -174,19 +174,11 @@ ColumnLayout {
         Component.onCompleted: debounceTimer.restart()
     }
 
-    RowLayout {
+    StyledCallout {
         Layout.topMargin: 6
         visible: root.footerIcon !== "" || root.footer !== ""
-        MaterialSymbol {
-            text: root.footerIcon
-            color: Appearance.colors.m3outline
-            visible: text !== ""
-        }
-
-        StyledText {
-            text: root.footer
-            color: Appearance.colors.m3outline
-            visible: text !== ""
-        }
+        opacity: 0.8
+        icon: root.footerIcon
+        text: root.footer
     }
 }
