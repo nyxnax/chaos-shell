@@ -141,7 +141,6 @@ ItemDelegate {
                     text: root.description
                     font.pixelSize: Appearance.font.pixelSize.normal
                     color: Appearance.colors.m3onSurfaceVariant
-                    opacity: 0.7
                     wrapMode: Text.WordWrap
                     visible: root.description !== ""
                 }
