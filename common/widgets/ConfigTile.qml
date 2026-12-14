@@ -14,7 +14,6 @@ ItemDelegate {
     property alias bottomControl: bottomControlContainer.data
 
     property int position: 3 // 0: mid, 1: top, 2: bottom, 3: both
-    property bool isFocused: true
     property bool isMainToggle: false
     property int smallRadius: Appearance.rounding.unsharpen
     property int outerRadius: Appearance.rounding.normal
@@ -76,9 +75,6 @@ ItemDelegate {
     bottomPadding: 16 + (isMainToggle ? 6 : 0)
     leftPadding: 20; rightPadding: 20;
     implicitHeight: contentLayout.implicitHeight + topPadding + bottomPadding
-    opacity: isFocused ? 1 : 0.6
-
-    Behavior on opacity {animation: Appearance.animation.elementMove.numberAnimation.createObject(root)}
 
     background: Rectangle {
         topLeftRadius: (root.position === 1 || root.position === 3) ? outerRadius : smallRadius

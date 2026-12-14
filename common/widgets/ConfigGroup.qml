@@ -125,9 +125,6 @@ ColumnLayout {
                 let isPressed = child.hasOwnProperty("down") && child.down;
                 let isMainToggle = child.hasOwnProperty("isMainToggle") && child.isMainToggle;
 
-                if (!groupHasActiveHover) {child.isFocused = true;}
-                else {child.isFocused = (isHovered || isPressed);}
-
                 if (isMainToggle) {
                     child.position = 3;
                     virtualIndex = 0;
