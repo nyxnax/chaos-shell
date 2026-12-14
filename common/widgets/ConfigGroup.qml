@@ -73,11 +73,13 @@ ColumnLayout {
         MaterialSymbol {
             text: root.icon
             visible: text !== ""
+            color: Appearance.colors.m3onSecondaryContainer
         }
 
         StyledText {
             text: root.title
             visible: text !== ""
+            color: Appearance.colors.m3onSecondaryContainer
         }
     }
 
