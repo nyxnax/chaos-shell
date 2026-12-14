@@ -84,7 +84,7 @@ ItemDelegate {
 
         color: {(root.down) ? Appearance.colors.m3surfaceVariant
                : (root.hovered)
-               ? Appearance.colors.m3surfaceContainerHighest
+               ? Appearance.colors.m3surfaceContainerHigh
                : (isMainToggle)
                ? Qt.darker(Appearance.colors.m3primaryContainer, 1.2)
                : Appearance.colors.m3surfaceContainer;
