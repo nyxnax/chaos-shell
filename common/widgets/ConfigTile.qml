@@ -76,7 +76,6 @@ ItemDelegate {
     bottomPadding: 16 + (isMainToggle ? 6 : 0)
     leftPadding: 20; rightPadding: 20;
     implicitHeight: contentLayout.implicitHeight + topPadding + bottomPadding
-    font.pixelSize: Appearance.font.pixelSize.large
     opacity: isFocused ? 1 : 0.6
 
     Behavior on opacity {animation: Appearance.animation.elementMove.numberAnimation.createObject(root)}
@@ -131,7 +130,7 @@ ItemDelegate {
                     id: labelWidget
                     Layout.fillWidth: true
                     text: root.text
-                    font: root.font
+                    font.pixelSize: Appearance.font.pixelSize.large
                     color: Appearance.colors.m3onSecondaryContainer
                 }
 
