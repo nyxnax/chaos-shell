@@ -113,9 +113,11 @@ ItemDelegate {
                 text: root.buttonIcon
                 Layout.alignment: Qt.AlignVCenter
                 iconSize: Appearance.font.pixelSize.larger
-                color: Appearance.colors.m3onSecondaryContainer
+                color: root.hovered ? Appearance.colors.m3onSecondaryContainer : Appearance.colors.m3onSurfaceVariant
                 visible: root.buttonIcon !== ""
                 fill: root.hovered ? 1 : 0
+
+                Behavior on color {animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)}
             }
 
             ColumnLayout {
