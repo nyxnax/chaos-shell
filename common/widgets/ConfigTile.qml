@@ -94,6 +94,8 @@ ItemDelegate {
         border.width: root.hovered ? 3 : 1
 
         Behavior on color {animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)}
+        Behavior on border.color { animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this) }
+        Behavior on border.width { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
         Behavior on topLeftRadius {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
         Behavior on bottomLeftRadius {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
         Behavior on topRightRadius {animation: Appearance.animation.elementMove.numberAnimation.createObject(this)}
