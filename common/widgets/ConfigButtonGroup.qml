@@ -10,7 +10,7 @@ ConfigTile {
     property alias currentValue: group.currentValue
     property alias buttonSize: group.buttonSize
     property alias fullWidth: group.fullWidth
-    property int style: StyledButton.Style.Filled
+    property int style: StyledButton.Style.Tonal
 
     signal choiceSelected(var value)
 
