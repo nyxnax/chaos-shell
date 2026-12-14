@@ -25,7 +25,7 @@ Scope {
             readonly property string position: BarService.getPosition(modelData.name)
             readonly property bool isVertical: position === "left" || position === "right"
             property real barThickness: 48 * (Config.options.appearance.displayScale / 100)
-            property bool mouseOver: false
+            property bool mouseOver: barHover.hovered
             readonly property bool expanded: !isAutoHide || mouseOver
             readonly property Toplevel activeWindow: ToplevelManager.activeToplevel //
             readonly property bool workspaceEmpty: activeWindow?.appId.length > 0
@@ -42,6 +42,8 @@ Scope {
             implicitWidth: isVertical ? (expanded ? barThickness : 5) : -1
             color: "transparent"
 
+            HoverHandler { id: barHover }
+
             Rectangle { // Background
                 id: barBackground
                 readonly property bool shouldShow: Config.options.bar.transparentOnEmptyWorkspace ? workspaceEmpty : true
@@ -54,13 +56,6 @@ Scope {
                 Behavior on opacity {animation: Appearance.animation.elementMove.numberAnimation.createObject(root)}
             }
 
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                onEntered: bar.mouseOver = true
-                onExited: bar.mouseOver = false
-                propagateComposedEvents: true
-            }
 
             Item {
                 anchors.fill: parent
