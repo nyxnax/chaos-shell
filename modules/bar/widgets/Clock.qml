@@ -12,7 +12,6 @@ BarItem {
     property bool shouldShow: time.shouldShow || date.shouldShow || verticalTime.shouldShow || verticalDate.shouldShow
     visible: opacity > 0
     opacity: shouldShow ? 1 : 0
-    scale: shouldShow ? 1 : 0.7
 
     RowLayout { // Horozontal
         visible: !isVertical
