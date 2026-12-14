@@ -127,7 +127,7 @@ ItemDelegate {
                     Layout.fillWidth: true
                     text: root.text
                     font.pixelSize: Appearance.font.pixelSize.large
-                    color: Appearance.colors.m3onSecondaryContainer
+                    color: Appearance.colors.m3onSurface
                 }
 
                 StyledText { // Description
