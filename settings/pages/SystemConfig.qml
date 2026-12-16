@@ -37,6 +37,48 @@ ColumnLayout {
             }
         }
     }
+    ConfigGroup{ // Weather Section
+        icon: WeatherService.materialSymbol
+        title: "Weather"
+        ConfigSwitch {
+            buttonIcon: "sync"
+            text: "Use USCS"
+            description: "Imperal units (F)"
+            checked: Config.options.weather.useUSCS
+            onCheckedChanged: Config.options.weather.useUSCS = checked
+        }
+        ConfigSlider {
+            buttonIcon:"timer"
+            text: "Data Fetch Interval"
+            defaultValue: 10
+            valueSuffix: " minutes"
+            from: 5; to: 60; stepSize: 5
+            value: Config.options.weather.fetchInterval
+            onMoved: (newValue) => {Config.options.weather.fetchInterval = newValue;}
+        }
+        ConfigSwitch {
+            buttonIcon: "location_on"
+            text: "Use Location"
+            checked: Config.options.weather.enableGPS
+            onCheckedChanged: Config.options.weather.enableGPS = checked
+        }
+        ConfigTile {
+            buttonIcon: "location_city"
+            text: "City"
+            description: "Use when location is disabled"
+            shouldShow: !Config.options.weather.enableGPS
+            control: StyledTextField {
+                outlined: true
+                placeholderText: ""
+                text: Config.options.weather.city
+                onTextChanged: {
+                    if (Config.options.weather.city !== text) {
+                        Config.options.weather.city = text
+                    }
+                }
+            }
+        }
+    }
 
     ConfigGroup { // Power Profiles Section
         visible: PowerService.available

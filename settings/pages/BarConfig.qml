@@ -377,6 +377,22 @@ ColumnLayout {
                 }
             }
 
+            ConfigGroup{ // Weather Section
+                icon: WeatherService.materialSymbol
+                title: "Weather"
+                ConfigButtonFlow {
+                    buttonIcon: "thermostat"
+                    text: "Show Temperature"
+
+                    model: [
+                        { name: "Always", icon: "check",                  value: "always" },
+                        { name: "Hover",  icon: "highlight_mouse_cursor", value: "hover" }
+                    ]
+                    currentValue: Config.options.bar.weatherTextMode
+                    onChoiceSelected: (val) => Config.options.bar.weatherTextMode = val
+                }
+            }
+
             ConfigGroup { // Active Window Section
                 icon: "title"
                 title: "Active window title"

@@ -117,6 +117,8 @@ Singleton {
                 property string clockMode: "both" // both | time | date
                 property string clockDateMode: "always" // always | hover
 
+                property string weatherTextMode: "always" // always | hover
+
                 property bool showWindowIcon: true
                 property string windowTitleIconMode: "app" //  always | app | none
                 property string windowTitleTextMode: "both" // both | title | class | none
@@ -176,7 +178,12 @@ Singleton {
                     property string picture: `${Directories.home}/.face`
                     property string icon: "moon_stars"
                 }
-
+            }
+            property JsonObject weather: JsonObject {
+                property int fetchInterval: 10 // minutes
+                property string city: "" // when enableGPS is false
+                property bool enableGPS: true // gps based location
+                property bool useUSCS: false // Instead of metric (SI) units
             }
         }
     }

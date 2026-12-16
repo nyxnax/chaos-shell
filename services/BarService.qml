@@ -20,7 +20,7 @@ Singleton {
     }
 
     readonly property var defaultWidgets: {
-        "left": ["ChaosButton", "Clock", "WindowTitle"],
+        "left": ["ChaosButton", "Clock", "Weather", "WindowTitle"],
         "center": ["Workspaces"],
         "right": ["SysTray", "Media", "SysStats", "ControlCenter", "BatteryIndicator", "SessionButton"]
     }
@@ -35,7 +35,8 @@ Singleton {
         {name: "System Stats",   value: "SysStats",           icon: "browse_activity"},
         {name: "Window Title",   value: "WindowTitle",        icon: "title"},
         {name: "Workspaces",     value: "Workspaces",         icon: "workspaces"},
-        {name: "Chaos",          value: "ChaosButton",        icon: "apps"}
+        {name: "Chaos",          value: "ChaosButton",        icon: "apps"},
+        {name: "Weather",        value: "Weather",            icon: "weather_mix"}
     ]
 
     function getWidgetInfo(val) {
